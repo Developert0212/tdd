@@ -1,0 +1,29 @@
+<html>
+<head>
+    <title>Picos y Fijas</title>
+</head>
+<body>
+    <h1>Bienvenido a Picos y Fijas</h1>
+    <p>Este es un juego de adivinanza de números. Intenta adivinar el número de 4 dígitos sin dígitos repetidos.</p>
+    <input type="text" id="numberInput" placeholder="Ingresa un número de 4 dígitos">
+    <button onclick="validateNumber()" id="ValidateButton">Validar</button>
+    <p id="result"></p>
+
+    <script>
+        async function validateNumber() {
+            const number = document.getElementById('numberInput').value;
+            const response = await fetch(`/validate/${number}`);
+            const data = await response.json();
+            const resultElement = document.getElementById('result');
+            if (data.valid) {
+                resultElement.innerText = "Número válido";
+                resultElement.style.color = "green";
+            } else {
+                resultElement.innerText = "Número inválido";
+                resultElement.style.color = "red";
+            }
+        }
+    </script>
+</body>
+
+</html>

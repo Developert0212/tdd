@@ -1,0 +1,8 @@
+pytest
+uvicorn
+pytest-cov
+fastapi
+pytest-bdd
+jinja2
+playwright
+httpx

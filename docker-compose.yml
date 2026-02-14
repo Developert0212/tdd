@@ -1,0 +1,29 @@
+services:
+  webapp:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+  unittests:
+    build: .
+    command: pytest tests/ --cov=app --cov-report=html --cov-report=term -v
+    volumes:
+      - .:/app
+    depends_on:
+      webapp:
+        condition: service_healthy
+  e2e:
+    build: .
+    command: pytest app/e2e/ -v
+    volumes:
+      - .:/app
+    depends_on:
+      webapp:
+        condition: service_healthy
